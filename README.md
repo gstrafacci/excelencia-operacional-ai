@@ -13,32 +13,44 @@ Não é um curso de Lean Seis Sigma. É o que vem depois: como transformar o que
 | Pasta | O que é | Quando usar |
 |---|---|---|
 | [`guia-de-prompts/`](guia-de-prompts/) | Prompts prontos e comentados, organizados por tema | Você quer um resultado agora, colando um prompt no chat |
-| [`skills/`](skills/) | Skills no formato Claude Code (`SKILL.md`) | Você quer que a IA execute um procedimento completo e repetível |
-| [`agents/`](agents/) | Personas de subagentes com escopo e critérios de qualidade | Você quer um "especialista" com ponto de vista próprio revisando seu trabalho |
+| [`skills/`](skills/) · [catálogo](docs/skills.md) | Skills no formato Claude Code (`SKILL.md`) | Você quer que a IA execute um procedimento completo e repetível |
+| [`agents/`](agents/) · [catálogo](docs/agentes.md) | Personas de subagentes com escopo e critérios de qualidade | Você quer um "especialista" com ponto de vista próprio revisando seu trabalho |
 | [`templates/`](templates/) | Artefatos em branco (A3, Charter, FMEA, SIPOC…) | Você precisa do formato padrão para preencher |
 | [`playbooks/`](playbooks/) | Roteiros ponta a ponta de engajamentos | Você está conduzindo um projeto ou evento do começo ao fim |
 | [`recursos/`](recursos/) | Glossário, tabelas de referência, leituras | Consulta rápida durante a análise |
 
 ---
 
-## Começo rápido
+## Instalação
 
-**1. Só quero usar os prompts.** Vá para [`guia-de-prompts/`](guia-de-prompts/), escolha o tema, copie o bloco de prompt, substitua o que está `[entre colchetes]` e cole no seu assistente de IA. Funciona em Claude, ChatGPT, Gemini ou qualquer outro.
+### Claude Code — um comando
 
-**2. Quero as skills e agentes instalados no Claude Code.**
+Este repositório é um marketplace de plugin. No Claude Code, adicione o marketplace:
+
+```bash
+/plugin marketplace add gstrafacci/excelencia-operacional-ai
+```
+
+E instale:
+
+```bash
+/plugin install excelencia-operacional@excelencia-operacional-ai
+```
+
+Pronto. As 14 skills e os 8 agentes ficam disponíveis. As skills ativam sozinhas pelo assunto da conversa — mencione "Cpk", "VSM" ou "carta de controle" e a skill correspondente entra.
+
+Para atualizar depois:
+
+```bash
+/plugin marketplace update excelencia-operacional-ai
+```
+
+### Instalação manual
+
+Se preferir copiar os arquivos direto, sem plugin:
 
 ```bash
 git clone https://github.com/gstrafacci/excelencia-operacional-ai.git
-```
-
-Depois copie o que quiser para o seu diretório do Claude Code:
-
-```bash
-cp -r excelencia-operacional-ai/skills/* ~/.claude/skills/
-```
-
-```bash
-cp -r excelencia-operacional-ai/agents/* ~/.claude/agents/
 ```
 
 No Windows (PowerShell):
@@ -47,7 +59,21 @@ No Windows (PowerShell):
 Copy-Item -Recurse "excelencia-operacional-ai\skills\*" "$env:USERPROFILE\.claude\skills\"
 ```
 
-**3. Quero usar só num projeto específico.** Copie para `.claude/skills/` e `.claude/agents/` dentro da pasta do projeto — assim as ferramentas ficam versionadas junto com o trabalho do cliente.
+```bash
+Copy-Item -Recurse "excelencia-operacional-ai\agents\*" "$env:USERPROFILE\.claude\agents\"
+```
+
+No Linux ou macOS:
+
+```bash
+cp -r excelencia-operacional-ai/skills/* ~/.claude/skills/ && cp -r excelencia-operacional-ai/agents/* ~/.claude/agents/
+```
+
+Para usar apenas num projeto específico, copie para `.claude/skills/` e `.claude/agents/` dentro da pasta do projeto — assim as ferramentas ficam versionadas junto com o trabalho do cliente.
+
+### Só os prompts
+
+Não precisa instalar nada. Vá para [`guia-de-prompts/`](guia-de-prompts/), escolha o tema, copie o bloco, substitua o que está `[entre colchetes]` e cole no seu assistente. Funciona em Claude, ChatGPT, Gemini ou qualquer outro.
 
 ---
 

@@ -1,0 +1,31 @@
+{
+  "name": "excelencia-operacional",
+  "version": "1.0.0",
+  "description": "Skills e agentes para Excelência Operacional. Conduz projetos DMAIC com tollgates, constrói VSM, escolhe e interpreta cartas de controle, faz estudos de capabilidade e MSA, planeja experimentos, desenha eventos Kaizen e treinamentos. Use ao trabalhar com Lean, Lean Seis Sigma, Kaizen, Benchmarking ou análise estatística de processos.",
+  "author": {
+    "name": "Gilberto Strafacci",
+    "url": "https://github.com/gstrafacci"
+  },
+  "homepage": "https://github.com/gstrafacci/excelencia-operacional-ai",
+  "repository": "https://github.com/gstrafacci/excelencia-operacional-ai",
+  "license": "MIT",
+  "keywords": [
+    "lean",
+    "six-sigma",
+    "lean-six-sigma",
+    "dmaic",
+    "kaizen",
+    "benchmarking",
+    "spc",
+    "cep",
+    "capability",
+    "gage-rr",
+    "doe",
+    "oee",
+    "tpm",
+    "vsm",
+    "excelencia-operacional",
+    "melhoria-continua",
+    "estatistica"
+  ]
+}
