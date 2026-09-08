@@ -16,55 +16,17 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { lerSkills: lerSkillsBase, lerAgentes: lerAgentesBase, resumo } = require('./lib/manifests');
 
 const RAIZ = path.join(__dirname, '..');
 const LIMITE_INSTRUCOES = 8000; // limite do campo Instructions do ChatGPT
 
 // ------------------------------------------------------------- leitura
-function frontmatter(txt) {
-  const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!m) return { meta: {}, corpo: txt };
-  const meta = {};
-  let chave = null;
-  for (const linha of m[1].split(/\r?\n/)) {
-    const mm = linha.match(/^(\w[\w-]*):\s*(.*)$/);
-    if (mm) { chave = mm[1]; meta[chave] = mm[2].trim(); }
-    else if (chave && linha.trim()) meta[chave] += ' ' + linha.trim();
-  }
-  return { meta, corpo: txt.slice(m[0].length) };
-}
-
-function lerSkills() {
-  const dir = path.join(RAIZ, 'skills');
-  return fs.readdirSync(dir)
-    .filter(d => fs.statSync(path.join(dir, d)).isDirectory())
-    .map(d => {
-      const p = path.join(dir, d, 'SKILL.md');
-      const { meta, corpo } = frontmatter(fs.readFileSync(p, 'utf8'));
-      return { nome: meta.name || d, desc: meta.description || '', corpo: corpo.trim() };
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome));
-}
-
-function lerAgentes() {
-  const dir = path.join(RAIZ, 'agents');
-  return fs.readdirSync(dir)
-    .filter(f => f.endsWith('.md'))
-    .map(f => {
-      const { meta, corpo } = frontmatter(fs.readFileSync(path.join(dir, f), 'utf8'));
-      return { nome: meta.name || f.replace(/\.md$/, ''), desc: meta.description || '', corpo: corpo.trim() };
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome));
-}
-
-// primeira frase da description, para tabelas de gatilho
-function resumo(desc) {
-  const i = desc.indexOf('. Use quando');
-  return (i > 0 ? desc.slice(0, i) : desc.split('. ')[0]).trim();
-}
+const lerSkills = () => lerSkillsBase(RAIZ);
+const lerAgentes = () => lerAgentesBase(RAIZ);
 
 // os termos que disparam a ferramenta, extraídos da cláusula "Use quando..."
-const LIMITE_GATILHO = 125;
+const LIMITE_GATILHO = 100;
 
 function gatilhos(desc) {
   const m = desc.match(/Use\s+(?:quando|para|ao)\s+([\s\S]+)$/i);
@@ -153,6 +115,12 @@ const CONFID = `## Confidencialidade
 
 Se o usuário colar dados que identifiquem empresa, pessoas ou informação comercial sensível, lembre-o de anonimizar: nomes por "Cliente A", custos e volumes escalonados por um fator constante (as conclusões estatísticas não mudam).`;
 
+function padraoSaidaTexto(referencia) {
+  return `## Painel executivo (obrigatório para resultado quantitativo)
+
+Uma figura única em Python (uma só execução), estilo profissional (azul/cinza, título afirmativo, caixa de estatísticas, vermelho só para alerta/reprovação). Junto, o relatório: **Base → Contexto → Análise → Resultados → Próximos Passos** (a última pergunta se o usuário quer exportar — nunca gere arquivo antes disso). Padrão completo: ${referencia}`;
+}
+
 function tabelaFerramentas(comArquivo) {
   const linhas = ['| Se o usuário mencionar | Use a ferramenta |', '|---|---|'];
   for (const g of GRUPOS) {
@@ -195,6 +163,13 @@ const saida = [];
 
 // ---------- bundles de conhecimento (compartilhados ChatGPT/Gemini) ------
 const bundles = [];
+
+// 00 vem primeiro de propósito: governa a apresentação de tudo o que segue.
+bundles.push({
+  nome: '00-padrao-de-saida-executiva.md',
+  txt: fs.readFileSync(path.join(RAIZ, 'recursos', 'padrao-de-saida-executiva.md'), 'utf8')
+});
+
 for (const g of GRUPOS) {
   let txt = '# ' + g.titulo + '\n\n';
   txt += 'Procedimentos técnicos. Siga-os passo a passo quando o assunto correspondente aparecer.\n\n';
@@ -251,6 +226,8 @@ ${tabelaAgentes()}
 
 ${PRINCIPIOS}
 
+${padraoSaidaTexto('arquivo 00-padrao-de-saida-executiva.md, nesta base de conhecimento')}
+
 ## Templates de entrada
 
 Existe um template Excel por ferramenta (arquivo 08-templates.md). Quando o usuário trouxer dados, verifique o formato e diga o que falta.
@@ -294,6 +271,8 @@ ${tabelaAgentes()}
 
 ${PRINCIPIOS}
 
+${padraoSaidaTexto('`recursos/padrao-de-saida-executiva.md`')}
+
 ## Templates de entrada
 
 Um template Excel por ferramenta, em \`templates/excel/\`. Verifique o formato dos dados do usuário contra o template correspondente.
@@ -336,7 +315,7 @@ Este arquivo é lido automaticamente por agentes de código que seguem o padrão
 | \`templates/*.md\` | Artefatos em branco: charter, SIPOC, FMEA, A3, plano de controle |
 | \`guia-de-prompts/\` | Prompts comentados por tema |
 | \`playbooks/\` | Roteiros ponta a ponta de engajamentos |
-| \`recursos/\` | Tabelas de referência, glossário, checklist de confidencialidade |
+| \`recursos/\` | Tabelas de referência, glossário, padrão de saída executiva, checklist de confidencialidade |
 
 ## Roteamento
 
@@ -349,6 +328,8 @@ ${tabelaFerramentas(false)}
 ${tabelaAgentes()}
 
 ${PRINCIPIOS}
+
+${padraoSaidaTexto('`recursos/padrao-de-saida-executiva.md`')}
 
 ## Templates de entrada
 

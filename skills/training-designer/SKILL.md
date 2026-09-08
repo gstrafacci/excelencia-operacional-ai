@@ -17,6 +17,17 @@ Um treinamento de 16 horas com 12 horas de slides produz satisfação alta na av
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2:
+
+- Kirkpatrick por nível (barras: reação, aprendizagem, comportamento, resultado)
+- Distribuição do tempo do treinamento (exposição/prática/discussão) vs. a meta de 30/50/20
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## A pergunta que você faz antes de qualquer coisa
 
 **Existe um problema real na operação onde este conteúdo será aplicado durante ou logo após o treinamento?**

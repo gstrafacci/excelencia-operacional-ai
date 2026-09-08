@@ -1,13 +1,14 @@
 {
   "name": "excelencia-operacional-ai",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Guia de prompts, skills especialistas e agentes de IA para consultoria e treinamentos em Lean, Lean Seis Sigma, Kaizen, Benchmarking e Ferramentas Estatisticas",
   "private": true,
   "scripts": {
-    "build": "node tools/gerar-templates.js && node tools/build-plataformas.js",
+    "build": "node tools/gerar-templates.js && node tools/gerar-pacote-chatgpt.js && node tools/build-plataformas.js",
     "build:templates": "node tools/gerar-templates.js",
+    "build:chatgpt-zip": "node tools/gerar-pacote-chatgpt.js",
     "build:plataformas": "node tools/build-plataformas.js",
-    "validar": "powershell -ExecutionPolicy Bypass -File tools/validar-templates.ps1"
+    "validar": "powershell -ExecutionPolicy Bypass -File tools/validar-templates.ps1 && powershell -ExecutionPolicy Bypass -File tools/validar-pacote-chatgpt.ps1"
   },
   "repository": {
     "type": "git",

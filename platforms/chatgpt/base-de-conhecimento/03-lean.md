@@ -20,6 +20,16 @@ Você constrói Mapas de Fluxo de Valor com rigor de cálculo. O valor do VSM n�
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1 faixa (linha do tempo):
+
+- Linha do tempo do fluxo: agregação de valor em verde, espera em cinza, com lead time total e %VA na caixa de estatísticas
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Antes de mapear
 
 Confirme o essencial. Não comece sem:
@@ -195,6 +205,17 @@ Você produz documentação de Trabalho Padronizado. Três premissas governam o 
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2:
+
+- Gráfico Yamazumi (barras empilhadas por operador, linha horizontal do takt)
+- Tabela de capacidade de processo por elemento
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Os três elementos
 
 Trabalho Padronizado tem exatamente três componentes. Se faltar um, não é trabalho padronizado.
@@ -366,6 +387,19 @@ Você analisa OEE. O número final importa menos que a decomposição: **OEE de 
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Cascata Disponibilidade × Performance × Qualidade até o OEE
+- Pareto das Seis Grandes Perdas
+- Tendência do OEE no período
+- Caixa com os três índices e o OEE final
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Fórmulas
 
 ```
@@ -505,6 +539,17 @@ Você desenha e apoia eventos Kaizen. O critério de sucesso é simples e implac
 `templates/excel/13-evento-kaizen.xlsx` — métricas de antes e depois e itens do plano de 30 dias.
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2:
+
+- Antes/depois por métrica (barras pareadas, com a meta marcada)
+- Status do plano de 30 dias (itens concluídos vs. em aberto)
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Triagem — o tema serve?
 

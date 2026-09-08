@@ -2,7 +2,7 @@
 
 Cada skill é um procedimento completo que a IA executa passo a passo, com verificações embutidas. Diferente de um prompt, a skill é carregada automaticamente quando o assistente identifica que o assunto se aplica.
 
-São **20 ferramentas**, cada uma com um **template Excel** de entrada de dados em [`templates/excel/`](../templates/excel/).
+São **20 ferramentas**, cada uma com um **template Excel** de entrada de dados em [`templates/excel/`](../templates/excel/) e uma composição de **painel executivo** própria — o resultado sempre sai como gráfico único em Python, estilo profissional, com relatório estruturado. Ver [`recursos/padrao-de-saida-executiva.md`](../recursos/padrao-de-saida-executiva.md).
 
 ## Instalação
 

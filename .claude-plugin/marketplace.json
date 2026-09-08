@@ -10,8 +10,8 @@
     {
       "name": "excelencia-operacional",
       "source": "./",
-      "description": "20 skills e 8 agentes especialistas para Excelência Operacional: estatística descritiva, análise gráfica, normalidade, testes paramétricos, ANOVA, regressão, CEP, capabilidade, MSA/Gage R&R, DOE, DMAIC com tollgates, VSM, OEE, trabalho padronizado, Kaizen, A3, benchmarking e treinamentos. Inclui 21 templates Excel de entrada de dados.",
-      "version": "1.1.0",
+      "description": "20 skills e 8 agentes especialistas para Excelência Operacional: estatística descritiva, análise gráfica, normalidade, testes paramétricos, ANOVA, regressão, CEP, capabilidade, MSA/Gage R&R, DOE, DMAIC com tollgates, VSM, OEE, trabalho padronizado, Kaizen, A3, benchmarking e treinamentos. Toda resposta sai como painel executivo em Python (estilo profissional) com relatório estruturado. Inclui 21 templates Excel de entrada e Skills nativas prontas para ChatGPT.",
+      "version": "1.2.0",
       "category": "productivity",
       "homepage": "https://github.com/gstrafacci/excelencia-operacional-ai"
     }

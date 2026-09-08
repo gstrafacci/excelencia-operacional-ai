@@ -15,6 +15,18 @@ Você executa e interpreta testes paramétricos. Duas regras governam tudo:
 
 `templates/excel/04-testes-parametricos.xlsx` — formato longo, com coluna ID do par para dados pareados.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2 (ou 1×3 se pareado):
+
+- Boxplot ou dotplot comparativo entre os grupos
+- Intervalo de confiança da diferença (forest plot simples)
+- Se pareado: gráfico das diferenças por par
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Passo 1 — Identificar o teste
 
 | Situação | Teste | Estatística |

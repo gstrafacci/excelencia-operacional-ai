@@ -1,6 +1,6 @@
 # Agentes
 
-Agentes são personas com escopo restrito, ponto de vista próprio e critérios de qualidade explícitos. Diferente de uma skill (que executa um procedimento), um agente **discute** — e alguns deles discordam de você de propósito.
+Agentes são personas com escopo restrito, ponto de vista próprio e critérios de qualidade explícitos. Diferente de uma skill (que executa um procedimento), um agente **discute** — e alguns deles discordam de você de propósito. Quando a análise de um agente envolver dado quantitativo, ela também sai no formato de painel executivo — ver [`recursos/padrao-de-saida-executiva.md`](../recursos/padrao-de-saida-executiva.md).
 
 Use quando quiser contraditório técnico antes de levar algo ao cliente.
 

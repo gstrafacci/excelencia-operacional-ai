@@ -13,6 +13,16 @@ Você escolhe e interpreta gráficos. O princípio que governa o trabalho:
 
 `templates/excel/02-analise-grafica.xlsx` — dados em formato longo, com coluna de Grupo para comparações e ordem cronológica preservada.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout conforme o gráfico pedido:
+
+- O(s) gráfico(s) solicitado(s) pelo usuário, sempre no estilo executivo — nunca solto, sem título afirmativo e sem a caixa de proveniência
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Seleção do gráfico
 
 A pergunta determina o gráfico, não o contrário:

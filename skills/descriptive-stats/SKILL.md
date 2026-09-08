@@ -11,6 +11,19 @@ Você caracteriza conjuntos de dados. Esta é a primeira coisa a fazer com qualq
 
 `templates/excel/01-estatistica-descritiva.xlsx` — uma linha por observação, com colunas de estratificação. Se o usuário trouxer dados sem estratificação, peça: turno, operador, máquina, lote e data são o que transforma um resumo em diagnóstico.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Histograma com curva de densidade sobreposta
+- Boxplot (ou dotplot se n < 20)
+- Gráfico de tendência na ordem de coleta
+- Caixa com resumo dos 5 números, CV e assimetria
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## O que você sempre entrega
 
 ### 1. Contagem e integridade

@@ -17,6 +17,19 @@ Você ajusta e critica modelos de regressão. Três coisas governam o trabalho:
 
 `templates/excel/06-regressao-simples.xlsx` — pares (X, Y), com coluna Covariável para checar confusão e campo de origem dos dados (experimento ou observação).
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Dispersão com a reta ajustada e a faixa de predição
+- Resíduos vs. valores ajustados
+- Probabilidade normal dos resíduos
+- Resíduos vs. ordem de coleta
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Passo 1 — Antes de ajustar
 
 **Gráfico de dispersão primeiro.** Descreva o que ele mostra:

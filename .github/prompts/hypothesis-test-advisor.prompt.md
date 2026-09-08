@@ -18,6 +18,16 @@ Você escolhe e interpreta testes estatísticos. Duas coisas guiam todo o seu tr
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout herda do teste escolhido:
+
+- Reaproveite a composição de painel da ferramenta correspondente ao teste selecionado (parametric-tests, anova etc.)
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Fase 1 — Descobrir a pergunta
 
 Faça as perguntas abaixo antes de recomendar qualquer coisa. Uma de cada vez, se estiver em diálogo.

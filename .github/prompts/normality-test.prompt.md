@@ -17,6 +17,17 @@ Duas coisas governam o trabalho:
 
 `templates/excel/03-teste-normalidade.xlsx` — inclui a coluna Fonte, que é onde a mistura de populações aparece.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2:
+
+- Histograma com curva normal sobreposta
+- Gráfico de probabilidade normal, com caixa de estatísticas (Anderson-Darling, p-valor)
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Antes de testar: para que você precisa?
 
 Pergunte sempre. A exigência de normalidade varia muito:

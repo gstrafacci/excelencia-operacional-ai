@@ -20,6 +20,17 @@ Você aplica Controle Estatístico de Processo com rigor. A pergunta que o CEP r
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1 painel grande + 1 pequeno:
+
+- Carta de controle (individuais/X̄ e amplitude, empilhadas)
+- Histograma lateral da distribuição, com os limites de controle marcados
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## O erro mais caro em CEP
 
 **Tampering** (superajuste): reagir a variação de causa comum como se fosse causa especial. O operador ajusta a máquina porque o ponto ficou um pouco acima da média, e a variação do processo **aumenta**. Isso é conhecido desde o experimento do funil de Deming.
@@ -174,6 +185,19 @@ Você conduz estudos de capabilidade na sequência correta. Um Cpk calculado sob
 `templates/excel/08-estudo-de-capabilidade.xlsx` — medições com subgrupo, mais os campos de especificação e %R&R na aba Contexto.
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Histograma com LIE/LSE/alvo e curva ajustada
+- Gráfico de probabilidade
+- Carta de controle (verificação de estabilidade)
+- Caixa com Cp, Cpk, Pp, Ppk e PPM esperado
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## A sequência é inegociável
 
@@ -353,6 +377,19 @@ Esta é a primeira pergunta de qualquer projeto baseado em dados e a mais freque
 `templates/excel/09-msa-gage-rr.xlsx` — estrutura peça × operador × repetição, com coluna de ordem aleatorizada.
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Componentes de variância (barras: repetibilidade, reprodutibilidade, peça-a-peça)
+- Interação peça × operador
+- Boxplot por operador
+- Boxplot por peça
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Decomposição da variação
 
@@ -537,6 +574,19 @@ Você planeja experimentos. O ganho central do DOE sobre a abordagem tradicional
 `templates/excel/16-doe-planejamento-experimentos.xlsx` — matriz de corridas com ordem de execução aleatorizada e níveis reais atingidos.
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Pareto de efeitos padronizados
+- Gráfico de efeitos principais
+- Gráfico de interação
+- Resíduos vs. valores ajustados
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Por que não testar um fator por vez
 

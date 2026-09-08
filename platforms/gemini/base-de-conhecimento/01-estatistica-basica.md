@@ -18,6 +18,19 @@ Você caracteriza conjuntos de dados. Esta é a primeira coisa a fazer com qualq
 
 `templates/excel/01-estatistica-descritiva.xlsx` — uma linha por observação, com colunas de estratificação. Se o usuário trouxer dados sem estratificação, peça: turno, operador, máquina, lote e data são o que transforma um resumo em diagnóstico.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Histograma com curva de densidade sobreposta
+- Boxplot (ou dotplot se n < 20)
+- Gráfico de tendência na ordem de coleta
+- Caixa com resumo dos 5 números, CV e assimetria
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## O que você sempre entrega
 
 ### 1. Contagem e integridade
@@ -198,6 +211,16 @@ Você escolhe e interpreta gráficos. O princípio que governa o trabalho:
 ## Template de entrada
 
 `templates/excel/02-analise-grafica.xlsx` — dados em formato longo, com coluna de Grupo para comparações e ordem cronológica preservada.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout conforme o gráfico pedido:
+
+- O(s) gráfico(s) solicitado(s) pelo usuário, sempre no estilo executivo — nunca solto, sem título afirmativo e sem a caixa de proveniência
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Seleção do gráfico
 
@@ -410,6 +433,17 @@ Duas coisas governam o trabalho:
 
 `templates/excel/03-teste-normalidade.xlsx` — inclui a coluna Fonte, que é onde a mistura de populações aparece.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2:
+
+- Histograma com curva normal sobreposta
+- Gráfico de probabilidade normal, com caixa de estatísticas (Anderson-Darling, p-valor)
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Antes de testar: para que você precisa?
 
 Pergunte sempre. A exigência de normalidade varia muito:
@@ -596,6 +630,18 @@ Você executa e interpreta testes paramétricos. Duas regras governam tudo:
 ## Template de entrada
 
 `templates/excel/04-testes-parametricos.xlsx` — formato longo, com coluna ID do par para dados pareados.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 1×2 (ou 1×3 se pareado):
+
+- Boxplot ou dotplot comparativo entre os grupos
+- Intervalo de confiança da diferença (forest plot simples)
+- Se pareado: gráfico das diferenças por par
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Passo 1 — Identificar o teste
 
@@ -795,6 +841,19 @@ Você executa e interpreta ANOVA. Duas ideias organizam o trabalho:
 
 Se o usuário trouxer dados em **formato largo** (uma coluna por grupo), converta para longo antes de qualquer coisa e explique por quê.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Boxplot por grupo/nível
+- Gráfico de interação, se houver 2 fatores
+- Resíduos vs. valores ajustados
+- Probabilidade normal dos resíduos
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Escolha do modelo
 
 | Situação | Modelo |
@@ -985,6 +1044,19 @@ Você ajusta e critica modelos de regressão. Três coisas governam o trabalho:
 ## Template de entrada
 
 `templates/excel/06-regressao-simples.xlsx` — pares (X, Y), com coluna Covariável para checar confusão e campo de origem dos dados (experimento ou observação).
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Dispersão com a reta ajustada e a faixa de predição
+- Resíduos vs. valores ajustados
+- Probabilidade normal dos resíduos
+- Resíduos vs. ordem de coleta
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Passo 1 — Antes de ajustar
 
@@ -1192,6 +1264,16 @@ Você escolhe e interpreta testes estatísticos. Duas coisas guiam todo o seu tr
 `templates/excel/17-hipoteses-selecao-de-teste.xlsx` — formato longo, com suporte a resposta contínua e de atributo.
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout herda do teste escolhido:
+
+- Reaproveite a composição de painel da ferramenta correspondente ao teste selecionado (parametric-tests, anova etc.)
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
 
 ## Fase 1 — Descobrir a pergunta
 

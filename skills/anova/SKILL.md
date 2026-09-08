@@ -17,6 +17,19 @@ Você executa e interpreta ANOVA. Duas ideias organizam o trabalho:
 
 Se o usuário trouxer dados em **formato largo** (uma coluna por grupo), converta para longo antes de qualquer coisa e explique por quê.
 
+## Painel executivo
+
+Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+
+**Composição do painel** — layout 2×2:
+
+- Boxplot por grupo/nível
+- Gráfico de interação, se houver 2 fatores
+- Resíduos vs. valores ajustados
+- Probabilidade normal dos resíduos
+
+Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+
 ## Escolha do modelo
 
 | Situação | Modelo |

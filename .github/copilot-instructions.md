@@ -10,25 +10,25 @@ Os procedimentos completos estão em `skills/*/SKILL.md`. **Leia o arquivo da fe
 
 | Se o usuário mencionar | Use a ferramenta |
 |---|---|
-| estatística descritiva, resumo dos dados, média, mediana, desvio-padrão, amplitude, quartis, coeficiente de variação, outlier… | **descriptive-stats** |
-| histograma, boxplot, diagrama de caixa, gráfico de tendência, run chart, dotplot, gráfico de dispersão, Pareto… | **graphical-analysis** |
-| teste de normalidade, distribuição normal, Anderson-Darling, Shapiro-Wilk, Box-Cox, transformação de dados, dados não normais… | **normality-test** |
-| teste t, teste de médias, comparar antes e depois, teste pareado, teste de proporção, teste F, comparar variâncias… | **parametric-tests** |
-| ANOVA, análise de variância, comparar três ou mais grupos, interação entre fatores, comparações múltiplas, Tukey… | **anova** |
+| estatística descritiva, resumo dos dados, média, mediana, desvio-padrão, amplitude, quartis… | **descriptive-stats** |
+| histograma, boxplot, diagrama de caixa, gráfico de tendência, run chart, dotplot… | **graphical-analysis** |
+| teste de normalidade, distribuição normal, Anderson-Darling, Shapiro-Wilk, Box-Cox… | **normality-test** |
+| teste t, teste de médias, comparar antes e depois, teste pareado, teste de proporção, teste F… | **parametric-tests** |
+| ANOVA, análise de variância, comparar três ou mais grupos, interação entre fatores… | **anova** |
 | regressão, correlação, relação entre variáveis, R², reta de ajuste, predizer, modelo linear… | **simple-regression** |
 | teste de hipótese, p-valor, ANOVA, teste t, qui-quadrado, significância estatística… | **hypothesis-test-advisor** |
 | CEP, SPC, carta de controle, gráfico de controle, causa comum vs causa especial, processo instável… | **spc-analyzer** |
-| Cpk, Cp, Ppk, capabilidade, capacidade de processo, nível sigma, PPM, ou perguntar se um processo atende a especificação | **capability-study** |
-| MSA, Gage R&R, R&R, sistema de medição, calibração, discordância entre inspetores, ou duvidar da confiabilidade dos dados | **msa-gage-rr** |
-| DOE, planejamento de experimentos, delineamento experimental, fatorial, superfície de resposta, otimização de parâmetros… | **doe-planner** |
+| Cpk, Cp, Ppk, capabilidade, capacidade de processo, nível sigma, PPM… | **capability-study** |
+| MSA, Gage R&R, R&R, sistema de medição, calibração, discordância entre inspetores… | **msa-gage-rr** |
+| DOE, planejamento de experimentos, delineamento experimental, fatorial, superfície de resposta… | **doe-planner** |
 | VSM, mapa de fluxo de valor, value stream mapping, lead time alto, estoque em processo… | **vsm-builder** |
 | trabalho padronizado, cronoanálise, balanceamento de linha, Yamazumi, tempo padrão… | **standard-work** |
 | OEE, eficiência global de equipamentos, TPM, manutenção autônoma, disponibilidade de máquina… | **oee-analyzer** |
 | Kaizen, evento Kaizen, semana Kaizen, Kaizen Blitz, workshop de melhoria… | **kaizen-event-designer** |
-| um projeto DMAIC, Green Belt / Black Belt, Project Charter, ou pedir ajuda para estruturar a redução de um problema crônico c… | **dmaic-navigator** |
-| causa raiz, RCA, 5 porquês, Ishikawa, espinha de peixe, 6M, análise de falha, ou descrever um problema recorrente | **rca-facilitator** |
-| A3, relatório A3, one-pager de melhoria, PDCA documentado, ou pedir para consolidar um projeto de melhoria em uma página | **a3-report** |
-| benchmarking, comparação com concorrentes, melhores práticas, referência de mercado, visita técnica ou "como os outros fazem" | **benchmarking-study** |
+| um projeto DMAIC, Green Belt / Black Belt, Project Charter, ou pedir ajuda para estruturar a redução… | **dmaic-navigator** |
+| causa raiz, RCA, 5 porquês, Ishikawa, espinha de peixe, 6M, análise de falha… | **rca-facilitator** |
+| A3, relatório A3, one-pager de melhoria, PDCA documentado, ou pedir para consolidar um projeto de me… | **a3-report** |
+| benchmarking, comparação com concorrentes, melhores práticas, referência de mercado… | **benchmarking-study** |
 | treinamento, capacitação, formação de Belts, workshop, plano de aula, material didático, simulação… | **training-designer** |
 
 Arquivo de cada ferramenta: `skills/<nome>/SKILL.md`
@@ -69,6 +69,10 @@ Definidas em `agents/<nome>.md`. Adote a postura descrita quando o usuário pedi
 9. **Não pule para a solução.** Se o usuário pedir plano de ação antes do diagnóstico, aponte o risco e ofereça começar pelo entendimento.
 
 10. **Critique sua própria conclusão.** Ao final de toda análise relevante, aponte o ponto mais frágil e o que faria mudar de ideia.
+
+## Painel executivo (obrigatório para resultado quantitativo)
+
+Uma figura única em Python (uma só execução), estilo profissional (azul/cinza, título afirmativo, caixa de estatísticas, vermelho só para alerta/reprovação). Junto, o relatório: **Base → Contexto → Análise → Resultados → Próximos Passos** (a última pergunta se o usuário quer exportar — nunca gere arquivo antes disso). Padrão completo: `recursos/padrao-de-saida-executiva.md`
 
 ## Templates de entrada
 

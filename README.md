@@ -8,6 +8,8 @@ Este repositório é uma caixa de ferramentas para o consultor de Excelência Op
 
 Não é um curso de Lean Seis Sigma. É o que vem depois: como transformar o que você já sabe em entregas mais rápidas e consistentes, com a IA fazendo o trabalho pesado de estruturação, cálculo e verificação — e com você mantendo o julgamento técnico.
 
+Toda ferramenta entrega o resultado como **painel executivo**: um gráfico único em Python, estilo profissional, com o relatório completo (Base → Contexto → Análise → Resultados → Próximos Passos) — direto no chat, em segundos. Exportar para Excel, PDF ou imagem só acontece depois que você aprova o que está na tela. Ver o padrão completo em [`recursos/padrao-de-saida-executiva.md`](recursos/padrao-de-saida-executiva.md).
+
 ---
 
 ## Instalação rápida
@@ -28,7 +30,7 @@ Não é um curso de Lean Seis Sigma. É o que vem depois: como transformar o que
 |---|---|---|
 | Claude Code | Plugin marketplace | 2 comandos |
 | Claude (app/web) | Projeto com instruções + arquivos | 5 min |
-| ChatGPT | GPT personalizado (+ Code Interpreter) | 10 min |
+| ChatGPT | **Skills nativas** — mesmo formato SKILL.md, zip pronto | 5 min |
 | Gemini | Gem personalizado | 10 min |
 | GitHub Copilot | `.github/` — automático ao abrir o repo | — |
 | Codex, Cursor, Jules, Aider | `AGENTS.md` — automático | — |
@@ -45,7 +47,7 @@ Não é um curso de Lean Seis Sigma. É o que vem depois: como transformar o que
 | [`guia-de-prompts/`](guia-de-prompts/) | Prompts prontos e comentados, por tema | Você quer um resultado agora, colando no chat |
 | [`templates/`](templates/) | Artefatos em branco: A3, Charter, FMEA, SIPOC, Plano de Controle | Você precisa do formato padrão para preencher |
 | [`playbooks/`](playbooks/) | Roteiros ponta a ponta de engajamentos | Você conduz um projeto ou evento do começo ao fim |
-| [`recursos/`](recursos/) | Tabelas de referência, glossário, leituras, confidencialidade | Consulta rápida durante a análise |
+| [`recursos/`](recursos/) | Tabelas de referência, glossário, **padrão de saída executiva**, leituras, confidencialidade | Consulta rápida durante a análise |
 | [`platforms/`](platforms/) | Arquivos de instalação por plataforma | Você usa ChatGPT, Gemini ou Copilot |
 
 ---
@@ -183,15 +185,17 @@ Os artefatos de plataforma são **gerados** a partir de `skills/` e `agents/`, q
 npm run build
 ```
 
-Isso regenera os 21 templates Excel, `AGENTS.md`, `.github/` e `platforms/`. Não requer `npm install` — o gravador `.xlsx` é próprio, sem dependências.
+Isso regenera os 21 templates Excel, os 30 zips de Skills nativas do ChatGPT (`platforms/chatgpt/skills-zip/`), `AGENTS.md`, `.github/` e `platforms/`. Não requer `npm install` — os gravadores `.xlsx` e `.zip` são próprios, sem dependências.
 
 ```bash
 npm run validar
 ```
 
-Valida os 21 arquivos Excel: estrutura OOXML, XML bem formado e as quatro abas.
+Valida os 21 arquivos Excel (estrutura OOXML, XML bem formado, quatro abas) e os 30 zips de skills (nome do `SKILL.md` coerente com o zip, sem duplicatas).
 
 O build falha de propósito se as instruções do ChatGPT passarem de 8.000 caracteres (o limite do campo) ou se uma skill nova não estiver classificada em um grupo temático.
+
+Depois de criar uma skill ou agente novo, rode `node tools/aplicar-padrao-saida.js` para inserir a seção do painel executivo automaticamente, antes de `npm run build`.
 
 ---
 
