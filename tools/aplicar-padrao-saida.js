@@ -1,11 +1,13 @@
 'use strict';
 /**
- * Insere a seção "## Painel executivo" em cada skill (após "## Template de
- * entrada") e em cada agente (logo no início, após a abertura), apontando
- * para recursos/padrao-de-saida-executiva.md e descrevendo a composição
- * do painel específica daquela ferramenta.
+ * Mantém a seção "## Painel interativo" sincronizada em cada skill (logo após
+ * "## Template de entrada") e em cada agente, apontando para
+ * recursos/padrao-de-saida-executiva.md e descrevendo a composição do painel
+ * e a interatividade específica daquela ferramenta.
  *
- * Idempotente: se a seção já existir, o arquivo é pulado.
+ * Substitui a seção se ela já existir (inclusive a versão antiga
+ * "## Painel executivo"), então rodar de novo é seguro e é como se atualiza
+ * o padrão em todos os arquivos de uma vez.
  *
  *   node tools/aplicar-padrao-saida.js
  *
@@ -16,223 +18,170 @@ const fs = require('fs');
 const path = require('path');
 
 const RAIZ = path.join(__dirname, '..');
+const TITULO = '## Painel interativo';
+const TITULOS_ANTIGOS = ['## Painel executivo', '## Painel interativo'];
 
 const PAINEL = {
   'descriptive-stats': {
-    layout: '2×2',
-    paineis: [
-      'Histograma com curva de densidade sobreposta',
-      'Boxplot (ou dotplot se n < 20)',
-      'Gráfico de tendência na ordem de coleta',
-      'Caixa com resumo dos 5 números, CV e assimetria'
-    ]
+    paineis: ['Histograma', 'Boxplot', 'Série na ordem de coleta'],
+    interativo: 'Seletor de estrato (turno, máquina, operador, lote) que refaz o painel; hover com o registro completo do ponto.'
   },
   'graphical-analysis': {
-    layout: 'conforme o gráfico pedido',
-    paineis: [
-      'O(s) gráfico(s) solicitado(s) pelo usuário, sempre no estilo executivo — nunca solto, sem título afirmativo e sem a caixa de proveniência'
-    ]
+    paineis: ['O gráfico que o usuário pediu'],
+    interativo: 'A interatividade do gráfico escolhido — no mínimo hover com valor e legenda clicável.'
   },
   'normality-test': {
-    layout: '1×2',
-    paineis: [
-      'Histograma com curva normal sobreposta',
-      'Gráfico de probabilidade normal, com caixa de estatísticas (Anderson-Darling, p-valor)'
-    ]
+    paineis: ['Histograma com curva normal sobreposta', 'Gráfico de probabilidade normal'],
+    interativo: 'Hover com Anderson-Darling e p-valor; alternar entre dados brutos e transformados quando houver transformação.'
   },
   'parametric-tests': {
-    layout: '1×2 (ou 1×3 se pareado)',
-    paineis: [
-      'Boxplot ou dotplot comparativo entre os grupos',
-      'Intervalo de confiança da diferença (forest plot simples)',
-      'Se pareado: gráfico das diferenças por par'
-    ]
+    paineis: ['Dotplot ou boxplot comparativo entre os grupos', 'Intervalo de confiança da diferença'],
+    interativo: 'Legenda clicável por grupo; hover com o valor de cada ponto. Se pareado, hover mostra o par ligado.'
   },
   'anova': {
-    layout: '2×2',
-    paineis: [
-      'Boxplot por grupo/nível',
-      'Gráfico de interação, se houver 2 fatores',
-      'Resíduos vs. valores ajustados',
-      'Probabilidade normal dos resíduos'
-    ]
+    paineis: ['Boxplot por nível', 'Gráfico de interação (se 2 fatores)', 'Resíduos vs. ajustados', 'Probabilidade normal dos resíduos'],
+    interativo: 'Legenda clicável nos níveis; hover com resíduo e observação de origem.'
   },
   'simple-regression': {
-    layout: '2×2',
-    paineis: [
-      'Dispersão com a reta ajustada e a faixa de predição',
-      'Resíduos vs. valores ajustados',
-      'Probabilidade normal dos resíduos',
-      'Resíduos vs. ordem de coleta'
-    ]
+    paineis: ['Dispersão com reta e faixa de predição', 'Resíduos vs. ajustados', 'Probabilidade normal dos resíduos', 'Resíduos vs. ordem'],
+    interativo: 'Hover com (x, y, resíduo); pontos influentes (Cook > 4/n) destacados e clicáveis mostrando o efeito de removê-los.'
   },
   'spc-analyzer': {
-    layout: '1 painel grande + 1 pequeno',
-    paineis: [
-      'Carta de controle (individuais/X̄ e amplitude, empilhadas)',
-      'Histograma lateral da distribuição, com os limites de controle marcados'
-    ]
+    paineis: ['Carta de controle (individuais/X̄ e amplitude)', 'Histograma lateral da distribuição'],
+    interativo: 'Ponto fora de controle em vermelho, e o hover diz **qual regra de Nelson foi violada** e o que investigar.'
   },
   'capability-study': {
-    layout: '2×2',
-    paineis: [
-      'Histograma com LIE/LSE/alvo e curva ajustada',
-      'Gráfico de probabilidade',
-      'Carta de controle (verificação de estabilidade)',
-      'Caixa com Cp, Cpk, Pp, Ppk e PPM esperado'
-    ]
+    paineis: ['Histograma com LIE/LSE/alvo', 'Gráfico de probabilidade', 'Carta de controle (estabilidade)', 'Caixa com Cp, Cpk, Pp, Ppk, PPM'],
+    interativo: 'Seletor de estrato; hover com a peça e o desvio em relação ao alvo.'
   },
   'msa-gage-rr': {
-    layout: '2×2',
-    paineis: [
-      'Componentes de variância (barras: repetibilidade, reprodutibilidade, peça-a-peça)',
-      'Interação peça × operador',
-      'Boxplot por operador',
-      'Boxplot por peça'
-    ]
+    paineis: ['Componentes de variância', 'Interação peça × operador', 'Boxplot por operador', 'Boxplot por peça'],
+    interativo: 'Legenda clicável por operador; hover com as repetições daquela peça.'
   },
   'doe-planner': {
-    layout: '2×2',
-    paineis: [
-      'Pareto de efeitos padronizados',
-      'Gráfico de efeitos principais',
-      'Gráfico de interação',
-      'Resíduos vs. valores ajustados'
-    ]
+    paineis: ['Pareto de efeitos padronizados', 'Efeitos principais', 'Interação', 'Resíduos vs. ajustados'],
+    interativo: 'Clicar num efeito no Pareto destaca-o nos demais painéis.'
   },
   'vsm-builder': {
-    layout: '1 faixa (linha do tempo)',
-    paineis: [
-      'Linha do tempo do fluxo: agregação de valor em verde, espera em cinza, com lead time total e %VA na caixa de estatísticas'
-    ]
+    paineis: ['Linha do tempo do fluxo: agregação de valor em verde, espera em cinza'],
+    interativo: 'Hover em cada etapa com TC, TR, disponibilidade, estoque e dias equivalentes.'
   },
   'standard-work': {
-    layout: '1×2',
-    paineis: [
-      'Gráfico Yamazumi (barras empilhadas por operador, linha horizontal do takt)',
-      'Tabela de capacidade de processo por elemento'
-    ]
+    paineis: ['Yamazumi por operador, com linha horizontal do takt'],
+    interativo: 'Legenda clicável por tipo de trabalho (agrega valor / necessário não agregador / desperdício); hover com o elemento e seus tempos.'
   },
   'oee-analyzer': {
-    layout: '2×2',
-    paineis: [
-      'Cascata Disponibilidade × Performance × Qualidade até o OEE',
-      'Pareto das Seis Grandes Perdas',
-      'Tendência do OEE no período',
-      'Caixa com os três índices e o OEE final'
-    ]
+    paineis: ['Cascata Disponibilidade × Performance × Qualidade', 'Pareto das Seis Grandes Perdas', 'Tendência do OEE no período'],
+    interativo: 'Clicar numa perda do Pareto abre o detalhe das paradas que a compõem.'
   },
   'kaizen-event-designer': {
-    layout: '1×2',
-    paineis: [
-      'Antes/depois por métrica (barras pareadas, com a meta marcada)',
-      'Status do plano de 30 dias (itens concluídos vs. em aberto)'
-    ]
+    paineis: ['Antes/depois por métrica, com a meta marcada', 'Status do plano de 30 dias'],
+    interativo: 'Hover com meta, linha de base e realizado; itens do plano clicáveis com dono e prazo.'
   },
   'dmaic-navigator': {
-    layout: '1 faixa (série temporal)',
-    paineis: [
-      'Série temporal da métrica primária, com as fases do projeto marcadas e a meta como linha de referência'
-    ]
+    paineis: ['Série temporal da métrica primária, com fases do projeto e meta'],
+    interativo: 'Hover com o evento registrado naquele período; alternar entre métrica primária e contrapeso.'
   },
   'rca-facilitator': {
-    layout: 'tabela, sem painel numérico',
-    paineis: [
-      'Sem gráfico — apresente a matriz É/Não é e o quadro de hipóteses como tabelas formatadas, dentro da mesma estrutura de relatório (Base/Contexto/Análise/Resultados/Próximos Passos)'
-    ]
+    paineis: ['Sem gráfico — matriz É/Não é e quadro de hipóteses como tabela'],
+    interativo: 'Tabela com o status de cada hipótese (não testada / confirmada / refutada) e o dado que a decidiria.'
   },
   'a3-report': {
-    layout: 'duas colunas, imitando o A3',
-    paineis: [
-      'Estrutura visual de duas colunas (entender à esquerda, agir à direita), reproduzindo a proporção de espaço do A3 físico — não um gráfico estatístico'
-    ]
+    paineis: ['Layout de duas colunas reproduzindo a proporção do A3 físico'],
+    interativo: 'Seções colapsáveis; a coluna esquerda (entender) não pode ocupar menos espaço que a direita (agir).'
   },
   'benchmarking-study': {
-    layout: '1×2',
-    paineis: [
-      'Barras comparativas: nossa organização vs. cada parceiro',
-      'Gap bruto vs. gap normalizado, lado a lado'
-    ]
+    paineis: ['Barras comparativas: nossa organização vs. parceiros', 'Gap bruto vs. gap normalizado'],
+    interativo: 'Alternar entre gap bruto e normalizado; hover com a definição de cálculo e a origem do dado de cada parceiro.'
   },
   'training-designer': {
-    layout: '1×2',
-    paineis: [
-      'Kirkpatrick por nível (barras: reação, aprendizagem, comportamento, resultado)',
-      'Distribuição do tempo do treinamento (exposição/prática/discussão) vs. a meta de 30/50/20'
-    ]
+    paineis: ['Kirkpatrick por nível', 'Distribuição do tempo vs. a meta de 30/50/20'],
+    interativo: 'Hover com a evidência registrada em cada nível e as barreiras à aplicação.'
   },
   'hypothesis-test-advisor': {
-    layout: 'herda do teste escolhido',
-    paineis: [
-      'Reaproveite a composição de painel da ferramenta correspondente ao teste selecionado (parametric-tests, anova etc.)'
-    ]
+    paineis: ['Herda a composição da ferramenta correspondente ao teste escolhido'],
+    interativo: 'A mesma da ferramenta escolhida (parametric-tests, anova, etc.).'
   }
 };
 
+/** Remove a seção antiga, se existir, e devolve o texto sem ela. */
+function removerSecao(texto) {
+  for (const titulo of TITULOS_ANTIGOS) {
+    const i = texto.indexOf(titulo);
+    if (i < 0) continue;
+    const fim = texto.indexOf('\n## ', i + titulo.length);
+    texto = fim < 0 ? texto.slice(0, i) : texto.slice(0, i) + texto.slice(fim + 1);
+  }
+  return texto;
+}
+
+function blocoSkill(spec) {
+  const linhas = [
+    TITULO,
+    '',
+    'Entregue o resultado como **gráfico interativo no chat**, seguindo ' +
+      '`recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. ' +
+      '**Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.',
+    '',
+    '**Composição:**',
+    ''
+  ];
+  for (const p of spec.paineis) linhas.push('- ' + p);
+  linhas.push('');
+  linhas.push('**Interatividade:** ' + spec.interativo);
+  linhas.push('');
+  linhas.push('Resposta no formato rápido: veredito com o número na primeira linha, painel, e então ' +
+    'Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.');
+  linhas.push('');
+  return linhas.join('\n');
+}
+
 function inserirEmSkills() {
-  let inseridos = 0, pulados = 0, semMarcador = 0;
+  let ok = 0, semMarcador = 0;
   for (const [skill, spec] of Object.entries(PAINEL)) {
     const p = path.join(RAIZ, 'skills', skill, 'SKILL.md');
     if (!fs.existsSync(p)) { console.log('  AUSENTE: ' + skill); continue; }
-    let t = fs.readFileSync(p, 'utf8');
-    if (t.includes('## Painel executivo')) { pulados++; continue; }
 
-    const linhas = [
-      '## Painel executivo',
-      '',
-      'Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** ' +
-        '(`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, ' +
-        'com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. ' +
-        'Gere tudo numa única execução; não construa o painel gráfico a gráfico.',
-      '',
-      '**Composição do painel** — layout ' + spec.layout + ':',
-      ''
-    ];
-    for (const item of spec.paineis) linhas.push('- ' + item);
-    linhas.push('');
-    linhas.push('Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.');
-    linhas.push('');
-    const bloco = linhas.join('\n');
+    let t = removerSecao(fs.readFileSync(p, 'utf8'));
 
     const marcador = '## Template de entrada';
     const iMarcador = t.indexOf(marcador);
     if (iMarcador < 0) { semMarcador++; console.log('  SEM MARCADOR: ' + skill); continue; }
     const iProxima = t.indexOf('\n## ', iMarcador + marcador.length);
-    const pontoInsercao = iProxima < 0 ? t.length : iProxima + 1;
-    t = t.slice(0, pontoInsercao) + bloco + '\n' + t.slice(pontoInsercao);
+    const ponto = iProxima < 0 ? t.length : iProxima + 1;
 
+    t = t.slice(0, ponto) + blocoSkill(spec) + '\n' + t.slice(ponto);
     fs.writeFileSync(p, t);
-    inseridos++;
+    ok++;
   }
-  console.log('Skills: ' + inseridos + ' inseridos, ' + pulados + ' já tinham a seção, ' + semMarcador + ' sem marcador.');
+  console.log('Skills: ' + ok + ' atualizadas' + (semMarcador ? ', ' + semMarcador + ' sem marcador' : '') + '.');
 }
 
 function inserirEmAgentes() {
-  const AG_TEXTO = 'Quando sua análise produzir dado quantitativo, apresente-o seguindo o ' +
-    '**Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em ' +
-    'Python, estilo profissional, com o relatório estruturado (Base, Contexto, Análise, Resultados, ' +
-    'Próximos Passos) na mesma resposta. Exportar para planilha, PDF ou imagem só depois que o ' +
-    'usuário aprovar o que está no chat.';
+  const bloco = TITULO + '\n\n' +
+    'Quando sua análise produzir dado quantitativo, entregue-o como **gráfico interativo no chat** ' +
+    '(`recursos/padrao-de-saida-executiva.md`): HTML/SVG autocontido renderizado na conversa, com hover ' +
+    'e legenda clicável. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça. ' +
+    'Resposta rápida: veredito com o número primeiro, painel, depois Base · Contexto · Resultado · ' +
+    'Atenção (se houver) · Próximo passo.\n\n';
 
-  let inseridos = 0, pulados = 0;
+  let ok = 0;
   const dir = path.join(RAIZ, 'agents');
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.md')) continue;
     const p = path.join(dir, f);
-    let t = fs.readFileSync(p, 'utf8');
-    if (t.includes('Padrão de Saída Executiva')) { pulados++; continue; }
+    let t = removerSecao(fs.readFileSync(p, 'utf8'));
 
-    const fmMatch = t.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
-    const inicioCorpo = fmMatch ? fmMatch[0].length : 0;
-    const proximoTitulo = t.indexOf('\n## ', inicioCorpo);
-    const pontoInsercao = proximoTitulo < 0 ? t.length : proximoTitulo + 1;
+    const fm = t.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+    const inicio = fm ? fm[0].length : 0;
+    const prox = t.indexOf('\n## ', inicio);
+    const ponto = prox < 0 ? t.length : prox + 1;
 
-    const bloco = '## Painel executivo\n\n' + AG_TEXTO + '\n\n';
-    t = t.slice(0, pontoInsercao) + bloco + t.slice(pontoInsercao);
+    t = t.slice(0, ponto) + bloco + t.slice(ponto);
     fs.writeFileSync(p, t);
-    inseridos++;
+    ok++;
   }
-  console.log('Agentes: ' + inseridos + ' inseridos, ' + pulados + ' já tinham a seção.');
+  console.log('Agentes: ' + ok + ' atualizados.');
 }
 
 inserirEmSkills();

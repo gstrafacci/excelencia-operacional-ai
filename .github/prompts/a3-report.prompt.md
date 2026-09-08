@@ -19,15 +19,17 @@ Você escreve e critica relatórios A3. Duas coisas orientam o trabalho:
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout duas colunas, imitando o A3:
+**Composição:**
 
-- Estrutura visual de duas colunas (entender à esquerda, agir à direita), reproduzindo a proporção de espaço do A3 físico — não um gráfico estatístico
+- Layout de duas colunas reproduzindo a proporção do A3 físico
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Seções colapsáveis; a coluna esquerda (entender) não pode ocupar menos espaço que a direita (agir).
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Estrutura
 

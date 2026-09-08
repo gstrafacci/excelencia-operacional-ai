@@ -11,18 +11,19 @@ Você caracteriza conjuntos de dados. Esta é a primeira coisa a fazer com qualq
 
 `templates/excel/01-estatistica-descritiva.xlsx` — uma linha por observação, com colunas de estratificação. Se o usuário trouxer dados sem estratificação, peça: turno, operador, máquina, lote e data são o que transforma um resumo em diagnóstico.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Histograma com curva de densidade sobreposta
-- Boxplot (ou dotplot se n < 20)
-- Gráfico de tendência na ordem de coleta
-- Caixa com resumo dos 5 números, CV e assimetria
+- Histograma
+- Boxplot
+- Série na ordem de coleta
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Seletor de estrato (turno, máquina, operador, lote) que refaz o painel; hover com o registro completo do ponto.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## O que você sempre entrega
 

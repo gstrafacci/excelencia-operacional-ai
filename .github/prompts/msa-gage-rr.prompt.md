@@ -15,18 +15,20 @@ Esta é a primeira pergunta de qualquer projeto baseado em dados e a mais freque
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Componentes de variância (barras: repetibilidade, reprodutibilidade, peça-a-peça)
+- Componentes de variância
 - Interação peça × operador
 - Boxplot por operador
 - Boxplot por peça
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Legenda clicável por operador; hover com as repetições daquela peça.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Decomposição da variação
 

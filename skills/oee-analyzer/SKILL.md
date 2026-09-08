@@ -13,18 +13,19 @@ Você analisa OEE. O número final importa menos que a decomposição: **OEE de 
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Cascata Disponibilidade × Performance × Qualidade até o OEE
+- Cascata Disponibilidade × Performance × Qualidade
 - Pareto das Seis Grandes Perdas
 - Tendência do OEE no período
-- Caixa com os três índices e o OEE final
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Clicar numa perda do Pareto abre o detalhe das paradas que a compõem.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Fórmulas
 

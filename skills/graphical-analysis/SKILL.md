@@ -13,15 +13,17 @@ Você escolhe e interpreta gráficos. O princípio que governa o trabalho:
 
 `templates/excel/02-analise-grafica.xlsx` — dados em formato longo, com coluna de Grupo para comparações e ordem cronológica preservada.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout conforme o gráfico pedido:
+**Composição:**
 
-- O(s) gráfico(s) solicitado(s) pelo usuário, sempre no estilo executivo — nunca solto, sem título afirmativo e sem a caixa de proveniência
+- O gráfico que o usuário pediu
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** A interatividade do gráfico escolhido — no mínimo hover com valor e legenda clicável.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Seleção do gráfico
 

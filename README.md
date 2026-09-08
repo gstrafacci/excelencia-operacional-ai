@@ -8,7 +8,7 @@ Este repositório é uma caixa de ferramentas para o consultor de Excelência Op
 
 Não é um curso de Lean Seis Sigma. É o que vem depois: como transformar o que você já sabe em entregas mais rápidas e consistentes, com a IA fazendo o trabalho pesado de estruturação, cálculo e verificação — e com você mantendo o julgamento técnico.
 
-Toda ferramenta entrega o resultado como **painel executivo**: um gráfico único em Python, estilo profissional, com o relatório completo (Base → Contexto → Análise → Resultados → Próximos Passos) — direto no chat, em segundos. Exportar para Excel, PDF ou imagem só acontece depois que você aprova o que está na tela. Ver o padrão completo em [`recursos/padrao-de-saida-executiva.md`](recursos/padrao-de-saida-executiva.md).
+Funciona como um Minitab: você pergunta, e a resposta vem como **gráfico interativo dentro do chat** — com hover no valor, legenda clicável e seletor de estratificação — mais o veredito e os números. Sem imagem estática, sem arquivo, sem alterar sua planilha. Nada é exportado a menos que você peça. Ver o padrão completo em [`recursos/padrao-de-saida-executiva.md`](recursos/padrao-de-saida-executiva.md).
 
 ---
 
@@ -195,7 +195,7 @@ Valida os 21 arquivos Excel (estrutura OOXML, XML bem formado, quatro abas) e os
 
 O build falha de propósito se as instruções do ChatGPT passarem de 8.000 caracteres (o limite do campo) ou se uma skill nova não estiver classificada em um grupo temático.
 
-Depois de criar uma skill ou agente novo, rode `node tools/aplicar-padrao-saida.js` para inserir a seção do painel executivo automaticamente, antes de `npm run build`.
+Depois de criar ou alterar uma skill, rode `node tools/aplicar-padrao-saida.js` para sincronizar a seção do painel interativo em todos os arquivos (ele substitui a seção existente), e então `npm run build`.
 
 ---
 

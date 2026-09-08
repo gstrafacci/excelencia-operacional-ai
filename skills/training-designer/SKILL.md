@@ -17,16 +17,18 @@ Um treinamento de 16 horas com 12 horas de slides produz satisfação alta na av
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 1×2:
+**Composição:**
 
-- Kirkpatrick por nível (barras: reação, aprendizagem, comportamento, resultado)
-- Distribuição do tempo do treinamento (exposição/prática/discussão) vs. a meta de 30/50/20
+- Kirkpatrick por nível
+- Distribuição do tempo vs. a meta de 30/50/20
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Hover com a evidência registrada em cada nível e as barreiras à aplicação.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## A pergunta que você faz antes de qualquer coisa
 

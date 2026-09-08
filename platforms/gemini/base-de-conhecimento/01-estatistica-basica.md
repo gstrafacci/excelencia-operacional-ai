@@ -18,18 +18,19 @@ Você caracteriza conjuntos de dados. Esta é a primeira coisa a fazer com qualq
 
 `templates/excel/01-estatistica-descritiva.xlsx` — uma linha por observação, com colunas de estratificação. Se o usuário trouxer dados sem estratificação, peça: turno, operador, máquina, lote e data são o que transforma um resumo em diagnóstico.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Histograma com curva de densidade sobreposta
-- Boxplot (ou dotplot se n < 20)
-- Gráfico de tendência na ordem de coleta
-- Caixa com resumo dos 5 números, CV e assimetria
+- Histograma
+- Boxplot
+- Série na ordem de coleta
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Seletor de estrato (turno, máquina, operador, lote) que refaz o painel; hover com o registro completo do ponto.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## O que você sempre entrega
 
@@ -212,15 +213,17 @@ Você escolhe e interpreta gráficos. O princípio que governa o trabalho:
 
 `templates/excel/02-analise-grafica.xlsx` — dados em formato longo, com coluna de Grupo para comparações e ordem cronológica preservada.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout conforme o gráfico pedido:
+**Composição:**
 
-- O(s) gráfico(s) solicitado(s) pelo usuário, sempre no estilo executivo — nunca solto, sem título afirmativo e sem a caixa de proveniência
+- O gráfico que o usuário pediu
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** A interatividade do gráfico escolhido — no mínimo hover com valor e legenda clicável.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Seleção do gráfico
 
@@ -433,16 +436,18 @@ Duas coisas governam o trabalho:
 
 `templates/excel/03-teste-normalidade.xlsx` — inclui a coluna Fonte, que é onde a mistura de populações aparece.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 1×2:
+**Composição:**
 
 - Histograma com curva normal sobreposta
-- Gráfico de probabilidade normal, com caixa de estatísticas (Anderson-Darling, p-valor)
+- Gráfico de probabilidade normal
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Hover com Anderson-Darling e p-valor; alternar entre dados brutos e transformados quando houver transformação.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Antes de testar: para que você precisa?
 
@@ -631,17 +636,18 @@ Você executa e interpreta testes paramétricos. Duas regras governam tudo:
 
 `templates/excel/04-testes-parametricos.xlsx` — formato longo, com coluna ID do par para dados pareados.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 1×2 (ou 1×3 se pareado):
+**Composição:**
 
-- Boxplot ou dotplot comparativo entre os grupos
-- Intervalo de confiança da diferença (forest plot simples)
-- Se pareado: gráfico das diferenças por par
+- Dotplot ou boxplot comparativo entre os grupos
+- Intervalo de confiança da diferença
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Legenda clicável por grupo; hover com o valor de cada ponto. Se pareado, hover mostra o par ligado.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Passo 1 — Identificar o teste
 
@@ -841,18 +847,20 @@ Você executa e interpreta ANOVA. Duas ideias organizam o trabalho:
 
 Se o usuário trouxer dados em **formato largo** (uma coluna por grupo), converta para longo antes de qualquer coisa e explique por quê.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Boxplot por grupo/nível
-- Gráfico de interação, se houver 2 fatores
-- Resíduos vs. valores ajustados
+- Boxplot por nível
+- Gráfico de interação (se 2 fatores)
+- Resíduos vs. ajustados
 - Probabilidade normal dos resíduos
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Legenda clicável nos níveis; hover com resíduo e observação de origem.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Escolha do modelo
 
@@ -1045,18 +1053,20 @@ Você ajusta e critica modelos de regressão. Três coisas governam o trabalho:
 
 `templates/excel/06-regressao-simples.xlsx` — pares (X, Y), com coluna Covariável para checar confusão e campo de origem dos dados (experimento ou observação).
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Dispersão com a reta ajustada e a faixa de predição
-- Resíduos vs. valores ajustados
+- Dispersão com reta e faixa de predição
+- Resíduos vs. ajustados
 - Probabilidade normal dos resíduos
-- Resíduos vs. ordem de coleta
+- Resíduos vs. ordem
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Hover com (x, y, resíduo); pontos influentes (Cook > 4/n) destacados e clicáveis mostrando o efeito de removê-los.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Passo 1 — Antes de ajustar
 
@@ -1265,15 +1275,17 @@ Você escolhe e interpreta testes estatísticos. Duas coisas guiam todo o seu tr
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout herda do teste escolhido:
+**Composição:**
 
-- Reaproveite a composição de painel da ferramenta correspondente ao teste selecionado (parametric-tests, anova etc.)
+- Herda a composição da ferramenta correspondente ao teste escolhido
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** A mesma da ferramenta escolhida (parametric-tests, anova, etc.).
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Fase 1 — Descobrir a pergunta
 

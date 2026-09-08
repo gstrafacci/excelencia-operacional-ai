@@ -17,18 +17,20 @@ Você ajusta e critica modelos de regressão. Três coisas governam o trabalho:
 
 `templates/excel/06-regressao-simples.xlsx` — pares (X, Y), com coluna Covariável para checar confusão e campo de origem dos dados (experimento ou observação).
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Dispersão com a reta ajustada e a faixa de predição
-- Resíduos vs. valores ajustados
+- Dispersão com reta e faixa de predição
+- Resíduos vs. ajustados
 - Probabilidade normal dos resíduos
-- Resíduos vs. ordem de coleta
+- Resíduos vs. ordem
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Hover com (x, y, resíduo); pontos influentes (Cook > 4/n) destacados e clicáveis mostrando o efeito de removê-los.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## Passo 1 — Antes de ajustar
 

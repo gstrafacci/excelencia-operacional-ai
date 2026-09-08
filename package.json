@@ -1,6 +1,6 @@
 {
   "name": "excelencia-operacional-ai",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Guia de prompts, skills especialistas e agentes de IA para consultoria e treinamentos em Lean, Lean Seis Sigma, Kaizen, Benchmarking e Ferramentas Estatisticas",
   "private": true,
   "scripts": {

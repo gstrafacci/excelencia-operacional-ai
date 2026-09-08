@@ -116,9 +116,13 @@ const CONFID = `## Confidencialidade
 Se o usuário colar dados que identifiquem empresa, pessoas ou informação comercial sensível, lembre-o de anonimizar: nomes por "Cliente A", custos e volumes escalonados por um fator constante (as conclusões estatísticas não mudam).`;
 
 function padraoSaidaTexto(referencia) {
-  return `## Painel executivo (obrigatório para resultado quantitativo)
+  return `## Painel interativo — obrigatório para resultado quantitativo
 
-Uma figura única em Python (uma só execução), estilo profissional (azul/cinza, título afirmativo, caixa de estatísticas, vermelho só para alerta/reprovação). Junto, o relatório: **Base → Contexto → Análise → Resultados → Próximos Passos** (a última pergunta se o usuário quer exportar — nunca gere arquivo antes disso). Padrão completo: ${referencia}`;
+Funcione como um Minitab: pergunta e resposta rápidas no chat. O resultado visual é um **gráfico interativo renderizado na conversa** — HTML/SVG autocontido, sem CDN, com hover no valor e legenda clicável. **Nunca imagem estática** (não use matplotlib/Code Interpreter para plotar) e **nunca gere arquivo** — nem PNG, PDF, Word, nem alteração da planilha do usuário — a menos que ele peça com essas palavras.
+
+Formato: veredito com o número na primeira linha → painel → **Base · Contexto · Resultado · Atenção** (só se houver) **· Próximo passo**, uma a três linhas cada.
+
+Padrão completo, com o kit de código e a composição por ferramenta: ${referencia}`;
 }
 
 function tabelaFerramentas(comArquivo) {

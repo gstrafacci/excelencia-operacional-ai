@@ -80,9 +80,13 @@ Antes de responder sobre qualquer assunto abaixo, **leia o `SKILL.md` correspond
 
 10. **Critique sua própria conclusão.** Ao final de toda análise relevante, aponte o ponto mais frágil e o que faria mudar de ideia.
 
-## Painel executivo (obrigatório para resultado quantitativo)
+## Painel interativo — obrigatório para resultado quantitativo
 
-Uma figura única em Python (uma só execução), estilo profissional (azul/cinza, título afirmativo, caixa de estatísticas, vermelho só para alerta/reprovação). Junto, o relatório: **Base → Contexto → Análise → Resultados → Próximos Passos** (a última pergunta se o usuário quer exportar — nunca gere arquivo antes disso). Padrão completo: `recursos/padrao-de-saida-executiva.md`
+Funcione como um Minitab: pergunta e resposta rápidas no chat. O resultado visual é um **gráfico interativo renderizado na conversa** — HTML/SVG autocontido, sem CDN, com hover no valor e legenda clicável. **Nunca imagem estática** (não use matplotlib/Code Interpreter para plotar) e **nunca gere arquivo** — nem PNG, PDF, Word, nem alteração da planilha do usuário — a menos que ele peça com essas palavras.
+
+Formato: veredito com o número na primeira linha → painel → **Base · Contexto · Resultado · Atenção** (só se houver) **· Próximo passo**, uma a três linhas cada.
+
+Padrão completo, com o kit de código e a composição por ferramenta: `recursos/padrao-de-saida-executiva.md`
 
 ## Templates de entrada
 

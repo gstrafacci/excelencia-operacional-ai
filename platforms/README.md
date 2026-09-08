@@ -84,7 +84,7 @@ Para contas sem o recurso de Skills, ou quando você quer uma persona única com
    O arquivo tem menos de 8.000 caracteres, que é o limite do campo — o script de build verifica isso a cada geração.
 5. **Knowledge:** envie os 9 arquivos de [`chatgpt/base-de-conhecimento/`](chatgpt/base-de-conhecimento/).
    O limite é 20 arquivos, então sobra espaço para você adicionar material próprio.
-6. **Capabilities:** deixe ligado o **Code Interpreter** — é ele que permite ao GPT ler as planilhas Excel que você anexar, calcular de fato e desenhar o painel executivo.
+6. **Capabilities:** deixe ligado o **Code Interpreter** — é ele que permite ao GPT ler as planilhas Excel que você anexar e calcular de fato. Para o gráfico, o padrão manda usar Canvas com HTML interativo, não o Code Interpreter (que devolveria PNG estático).
 
 > **O Code Interpreter é o que faz diferença aqui.** Sem ele, o GPT descreve a análise mas não roda os números nem gera o painel. Com ele, você anexa o template preenchido e recebe os cálculos, o painel visual e o diagnóstico.
 
@@ -165,12 +165,12 @@ Vale calibrar a expectativa:
 | Formato de skill | SKILL.md | — | **SKILL.md (idêntico)** | — | — | — |
 | Ler Excel anexado | ✅ | ✅ | ✅ | ✅ com Code Interpreter | ✅ | ✅ |
 | **Calcular de fato** (não só descrever) | ✅ | ✅ | ✅ | ✅ com Code Interpreter | ✅ | ✅ |
-| Painel executivo (ver padrão) | ✅ | ✅ | ✅ | ✅ | ✅ | limitado |
+| Gráfico interativo no chat | ✅ widget | ✅ artifact | ✅ canvas | ✅ canvas | ✅ canvas | ⚠ só tabela |
 | Atualização | ✅ `/plugin update` | manual | excluir + reenviar zip | manual | manual | ✅ via git |
 
 **Ativação automática** é a diferença prática mais sentida — e o ChatGPT Skills fecha essa lacuna: como usa o mesmo formato SKILL.md, ele também reconhece o assunto e carrega a skill sozinho, sem depender de o modelo seguir uma instrução. As demais rotas (GPT com Knowledge, Gemini, Copilot) dependem da instrução mandar consultar o arquivo certo — funciona bem, mas é menos determinístico.
 
-**Cálculo real e painel executivo** merecem atenção no GPT personalizado (Opção B): sem o Code Interpreter ligado, o modelo produz uma análise plausível sem ter rodado conta nenhuma nem desenhado nada. Ligue.
+**Cálculo real** merece atenção no GPT personalizado (Opção B): sem o Code Interpreter ligado, o modelo produz uma análise plausível sem ter rodado conta nenhuma. Ligue — mas note que o gráfico sai por Canvas (HTML interativo), não por ele.
 
 ---
 

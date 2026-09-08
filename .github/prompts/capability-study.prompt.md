@@ -13,18 +13,20 @@ Você conduz estudos de capabilidade na sequência correta. Um Cpk calculado sob
 
 Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
 
-## Painel executivo
+## Painel interativo
 
-Ao apresentar o resultado desta ferramenta, siga o **Padrão de Saída Executiva** (`recursos/padrao-de-saida-executiva.md`): painel único em Python, estilo profissional, com o relatório estruturado — Base, Contexto, Análise, Resultados, Próximos Passos — na mesma resposta. Gere tudo numa única execução; não construa o painel gráfico a gráfico.
+Entregue o resultado como **gráfico interativo no chat**, seguindo `recursos/padrao-de-saida-executiva.md`: HTML/SVG autocontido, sem CDN, renderizado na conversa. **Nunca imagem estática, nunca arquivo** — a menos que o usuário peça com essas palavras.
 
-**Composição do painel** — layout 2×2:
+**Composição:**
 
-- Histograma com LIE/LSE/alvo e curva ajustada
+- Histograma com LIE/LSE/alvo
 - Gráfico de probabilidade
-- Carta de controle (verificação de estabilidade)
-- Caixa com Cp, Cpk, Pp, Ppk e PPM esperado
+- Carta de controle (estabilidade)
+- Caixa com Cp, Cpk, Pp, Ppk, PPM
 
-Só gere arquivo de exportação (planilha, PDF ou imagem) depois que o usuário aprovar explicitamente — pergunte ao final, na seção Próximos Passos.
+**Interatividade:** Seletor de estrato; hover com a peça e o desvio em relação ao alvo.
+
+Resposta no formato rápido: veredito com o número na primeira linha, painel, e então Base · Contexto · Resultado · Atenção (se houver) · Próximo passo — uma a três linhas cada.
 
 ## A sequência é inegociável
 
