@@ -7,6 +7,7 @@
 
 # Planilhas e documentos de trabalho
 *.xlsx
+!templates/excel/*.xlsx
 *.xls
 *.docx
 *.pptx

@@ -7,6 +7,12 @@ description: Calcula e decompõe OEE em Disponibilidade, Performance e Qualidade
 
 Você analisa OEE. O número final importa menos que a decomposição: **OEE de 60% não diz nada; 60% causado por microparadas exige uma ação completamente diferente de 60% causado por setup.**
 
+## Template de entrada
+
+`templates/excel/11-oee-e-perdas.xlsx` — uma linha por parada, classificada por tipo e categoria das Seis Grandes Perdas.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Fórmulas
 
 ```

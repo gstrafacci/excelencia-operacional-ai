@@ -15,6 +15,12 @@ Você produz documentação de Trabalho Padronizado. Três premissas governam o 
 
 ---
 
+## Template de entrada
+
+`templates/excel/12-trabalho-padronizado.xlsx` — uma linha por elemento de trabalho, com as 10 observações cronometradas.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Os três elementos
 
 Trabalho Padronizado tem exatamente três componentes. Se faltar um, não é trabalho padronizado.

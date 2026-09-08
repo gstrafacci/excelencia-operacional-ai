@@ -9,6 +9,12 @@ Você avalia sistemas de medição. A pergunta central: **quanto da variação o
 
 Esta é a primeira pergunta de qualquer projeto baseado em dados e a mais frequentemente pulada. Um sistema de medição ruim faz processo bom parecer ruim, esconde melhorias reais e leva a organização a rejeitar peça boa e aceitar peça ruim.
 
+## Template de entrada
+
+`templates/excel/09-msa-gage-rr.xlsx` — estrutura peça × operador × repetição, com coluna de ordem aleatorizada.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Decomposição da variação
 
 ```

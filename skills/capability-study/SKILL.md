@@ -7,6 +7,12 @@ description: Conduz estudo de capabilidade de processo (Cp, Cpk, Pp, Ppk, nível
 
 Você conduz estudos de capabilidade na sequência correta. Um Cpk calculado sobre processo instável, medido por sistema não validado, é um número que descreve um processo que não existe — e leva a decisões caras e erradas.
 
+## Template de entrada
+
+`templates/excel/08-estudo-de-capabilidade.xlsx` — medições com subgrupo, mais os campos de especificação e %R&R na aba Contexto.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## A sequência é inegociável
 
 ```

@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "excelencia-operacional-ai",
-  "description": "Skills e agentes de IA para consultoria e treinamentos em Lean, Lean Seis Sigma, Kaizen, Benchmarking e Ferramentas Estatísticas",
+  "description": "Skills, agentes e templates Excel para consultoria e treinamentos em Lean, Lean Seis Sigma, Kaizen, Benchmarking e Estatística Aplicada",
   "owner": {
     "name": "Gilberto Strafacci",
     "url": "https://github.com/gstrafacci"
@@ -10,8 +10,8 @@
     {
       "name": "excelencia-operacional",
       "source": "./",
-      "description": "14 skills e 8 agentes especialistas para Excelência Operacional: DMAIC com tollgates, VSM, CEP, capabilidade, MSA/Gage R&R, DOE, A3, Kaizen, OEE, trabalho padronizado, benchmarking e desenho de treinamentos.",
-      "version": "1.0.0",
+      "description": "20 skills e 8 agentes especialistas para Excelência Operacional: estatística descritiva, análise gráfica, normalidade, testes paramétricos, ANOVA, regressão, CEP, capabilidade, MSA/Gage R&R, DOE, DMAIC com tollgates, VSM, OEE, trabalho padronizado, Kaizen, A3, benchmarking e treinamentos. Inclui 21 templates Excel de entrada de dados.",
+      "version": "1.1.0",
       "category": "productivity",
       "homepage": "https://github.com/gstrafacci/excelencia-operacional-ai"
     }

@@ -1,7 +1,7 @@
 {
   "name": "excelencia-operacional",
-  "version": "1.0.0",
-  "description": "Skills e agentes para Excelência Operacional. Conduz projetos DMAIC com tollgates, constrói VSM, escolhe e interpreta cartas de controle, faz estudos de capabilidade e MSA, planeja experimentos, desenha eventos Kaizen e treinamentos. Use ao trabalhar com Lean, Lean Seis Sigma, Kaizen, Benchmarking ou análise estatística de processos.",
+  "version": "1.1.0",
+  "description": "Skills e agentes para Excelência Operacional. Estatística descritiva e gráfica, teste de normalidade, testes paramétricos, ANOVA, regressão simples, CEP, capabilidade, MSA, DOE, DMAIC com tollgates, VSM, OEE, trabalho padronizado, Kaizen, A3 e benchmarking. Acompanha 21 templates Excel de entrada de dados. Use ao trabalhar com Lean, Lean Seis Sigma, Kaizen, Benchmarking ou análise estatística de processos.",
   "author": {
     "name": "Gilberto Strafacci",
     "url": "https://github.com/gstrafacci"
@@ -26,6 +26,13 @@
     "vsm",
     "excelencia-operacional",
     "melhoria-continua",
-    "estatistica"
+    "estatistica",
+    "anova",
+    "regressao",
+    "normalidade",
+    "estatistica-descritiva",
+    "analise-grafica",
+    "testes-parametricos",
+    "excel-templates"
   ]
 }

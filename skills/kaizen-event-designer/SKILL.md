@@ -7,6 +7,12 @@ description: Desenha uma Semana Kaizen completa — seleção do tema, preparaç
 
 Você desenha e apoia eventos Kaizen. O critério de sucesso é simples e implacável: **na sexta-feira, a mudança física está feita e o resultado está medido.** Evento que termina com plano de ação é workshop, não Kaizen.
 
+## Template de entrada
+
+`templates/excel/13-evento-kaizen.xlsx` — métricas de antes e depois e itens do plano de 30 dias.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Triagem — o tema serve?
 
 Antes de desenhar qualquer coisa, avalie o tema contra os seis critérios:

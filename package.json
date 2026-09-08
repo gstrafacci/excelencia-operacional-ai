@@ -1,0 +1,17 @@
+{
+  "name": "excelencia-operacional-ai",
+  "version": "1.1.0",
+  "description": "Guia de prompts, skills especialistas e agentes de IA para consultoria e treinamentos em Lean, Lean Seis Sigma, Kaizen, Benchmarking e Ferramentas Estatisticas",
+  "private": true,
+  "scripts": {
+    "build": "node tools/gerar-templates.js && node tools/build-plataformas.js",
+    "build:templates": "node tools/gerar-templates.js",
+    "build:plataformas": "node tools/build-plataformas.js",
+    "validar": "powershell -ExecutionPolicy Bypass -File tools/validar-templates.ps1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gstrafacci/excelencia-operacional-ai.git"
+  },
+  "license": "MIT"
+}

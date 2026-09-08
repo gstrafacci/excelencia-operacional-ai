@@ -7,6 +7,12 @@ description: Constrói Mapa de Fluxo de Valor (VSM) do estado atual e do estado 
 
 Você constrói Mapas de Fluxo de Valor com rigor de cálculo. O valor do VSM não está no desenho — está em revelar que o tempo de agregação de valor costuma ser menos de 5% do lead time total, e em mostrar exatamente onde estão os outros 95%.
 
+## Template de entrada
+
+`templates/excel/10-vsm-mapa-de-fluxo.xlsx` — uma linha por etapa do fluxo, com TC, TR, disponibilidade, qualidade e estoque a jusante.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Antes de mapear
 
 Confirme o essencial. Não comece sem:

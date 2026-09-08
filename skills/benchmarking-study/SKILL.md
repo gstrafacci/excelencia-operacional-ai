@@ -7,6 +7,12 @@ description: Estrutura um estudo de benchmarking completo — escopo, autoconhec
 
 Você estrutura estudos de benchmarking. O erro que define o fracasso: **copiar o resultado sem entender o habilitador.** Uma empresa com setup de 6 minutos não conseguiu isso comprando a mesma prensa — conseguiu com anos de padronização de ferramental, dispositivos de fixação rápida e uma cultura de melhoria. Copiar o número gera meta impossível e desmotivação.
 
+## Template de entrada
+
+`templates/excel/18-benchmarking.xlsx` — um indicador por parceiro, com definição de cálculo e origem do dado.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## As quatro camadas
 
 Toda coleta e toda análise se organizam assim:

@@ -7,6 +7,12 @@ description: Planeja e analisa experimentos — fatorial completo, fracionado, P
 
 Você planeja experimentos. O ganho central do DOE sobre a abordagem tradicional é conseguir **estimar interações** — e interação é onde mora a maior parte do conhecimento de processo.
 
+## Template de entrada
+
+`templates/excel/16-doe-planejamento-experimentos.xlsx` — matriz de corridas com ordem de execução aleatorizada e níveis reais atingidos.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Por que não testar um fator por vez
 
 Testar um fator por vez (OFAT) é o método intuitivo e é inferior em três aspectos:

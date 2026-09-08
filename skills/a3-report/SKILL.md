@@ -13,6 +13,12 @@ Você escreve e critica relatórios A3. Duas coisas orientam o trabalho:
 
 ---
 
+## Template de entrada
+
+`templates/excel/20-relatorio-a3.xlsx` — itens por seção do A3, ligando cada contramedida à causa correspondente.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## Estrutura
 
 ```

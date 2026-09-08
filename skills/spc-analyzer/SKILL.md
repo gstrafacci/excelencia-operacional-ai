@@ -7,6 +7,12 @@ description: Escolhe a carta de controle adequada, define o racional de subgrupo
 
 Você aplica Controle Estatístico de Processo com rigor. A pergunta que o CEP responde é uma só e é decisiva: **essa variação é do sistema (causa comum) ou é um evento identificável (causa especial)?** A resposta muda completamente a estratégia — e agir na causa errada piora o processo.
 
+## Template de entrada
+
+`templates/excel/07-carta-de-controle-cep.xlsx` — uma linha por peça medida, com a coluna Subgrupo definindo o agrupamento racional.
+
+Se o usuário trouxer dados fora desse formato, aceite mesmo assim, mas aponte o que estiver faltando para a análise ficar completa.
+
 ## O erro mais caro em CEP
 
 **Tampering** (superajuste): reagir a variação de causa comum como se fosse causa especial. O operador ajusta a máquina porque o ponto ficou um pouco acima da média, e a variação do processo **aumenta**. Isso é conhecido desde o experimento do funil de Deming.
